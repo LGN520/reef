@@ -1,0 +1,16 @@
+#!/bin/bash
+
+z=(1.0)
+#phi=(0.01 0.005 0.001 0.0005 0.0001)
+phi=(0.001)
+gran=(4)
+
+for ((j=0; j < ${#z[*]}; j++)); do
+for ((i=0; i < ${#phi[*]}; i++)); do
+for ((k=0; k < ${#gran[*]}; k++)); do
+echo Skew: ${z[$j]}, Phi: ${phi[$i]}, Granularity: ${gran[$k]}
+../src/Release/hh-zipf -np 10000000 -r 20 -d 4 -z ${z[$j]} -phi ${phi[$i]} -g ${gran[$k]} 1> res/zipf/zipf-${z[$j]}-${phi[$i]}-${gran[$k]}.res 2> res/zipf/zipf-${z[$j]}-${phi[$i]}-${gran[$k]}.err
+done
+done
+done
+

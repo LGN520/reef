@@ -1,0 +1,14 @@
+#!/bin/bash
+
+phi=(0.01 0.005 0.001 0.0005 0.0001)
+
+for ((i=0; i < ${#phi[*]}; i++)); do
+echo http, Phi: ${phi[$i]}
+./hh-pcap -np 10000000 -r 20 -d 4 -phi ${phi[$i]} -pf ../header_gs10 -f "dst port 80" -g 4 1> res/pcap/pcap-http-${phi[$i]}.res 2> res/pcap/pcap-http-${phi[$i]}.err
+done
+
+for ((i=0; i < ${#phi[*]}; i++)); do
+echo udp, Phi: ${phi[$i]}
+./hh-pcap -np 10000000 -r 20 -d 4 -phi ${phi[$i]} -pf ../header_gs10 -f "udp" -g 4 1> res/pcap/pcap-udp-${phi[$i]}.res 2> res/pcap/pcap-udp-${phi[$i]}.err
+done
+

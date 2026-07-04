@@ -1,0 +1,4 @@
+colorama >= 0.4.3 # Specify color of stdout
+numpy >= 2.3.2 # Required by Tragen
+scipy >= 1.16.1 # Required by Tragen
+matplotlib >= 3.10.5 # Required by Tragen
